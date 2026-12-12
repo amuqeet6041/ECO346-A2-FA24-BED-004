@@ -1,15 +1,15 @@
 import pandas as pd
+from pathlib import Path
 
-# ==================================================
-# ECO346 ASSIGNMENT 2 — DATA LOADING & PREPARATION
-# ==================================================
 
-# Dataset URLs
+# --------------------------------------------------
+# SETTINGS
+# --------------------------------------------------
+
 WDI_URL = "https://raw.githubusercontent.com/rafi-amiruddin/DVTE/main/data/wdi_multi.csv"
 COUNTRIES_URL = "https://raw.githubusercontent.com/rafi-amiruddin/DVTE/main/data/countries.csv"
 MPD_URL = "https://raw.githubusercontent.com/rafi-amiruddin/DVTE/main/data/mpd2023.csv"
 
-# Assignment details
 REGISTRATION = "FA24-BED-004"
 SECTION = "B"
 FOCUS_COUNTRY = "MYS"
@@ -27,10 +27,14 @@ INDICATORS = [
     "urban"
 ]
 
+# Project folders
+BASE_DIR = Path(__file__).resolve().parent.parent
+OUTPUT_DIR = BASE_DIR / "data" / "processed"
 
-# ==================================================
-# 1. LOAD DATASETS
-# ==================================================
+
+# --------------------------------------------------
+# LOAD ORIGINAL DATASETS
+# --------------------------------------------------
 
 def load_data():
 
@@ -41,19 +45,20 @@ def load_data():
     return wdi, countries, mpd
 
 
-# ==================================================
-# 2. PREPARE WDI DATA FOR Q1 AND Q2
-# ==================================================
+# --------------------------------------------------
+# PREPARE WDI DATA
+# --------------------------------------------------
 
 def prepare_wdi(wdi):
 
-    # Select observations from 2019 to 2024
+    # Keep observations from 2019 to 2024
     recent = wdi[wdi["year"].between(2019, 2024)].copy()
 
-    # Sort observations by year
+    # Sort by year so the latest available value is selected
     recent = recent.sort_values("year")
 
-    # Select latest non-missing value for each indicator
+    # Select the latest non-missing observation
+    # separately for each indicator and country
     latest = (
         recent.groupby("iso3")
         .agg(
@@ -67,98 +72,118 @@ def prepare_wdi(wdi):
     )
 
     # Retain countries with all eight indicators
-    latest = latest.dropna(subset=INDICATORS).copy()
+    latest = latest.dropna(subset=INDICATORS)
 
     return latest.sort_values("country").reset_index(drop=True)
 
 
-# ==================================================
-# 3. VERIFY AND PREPARE DATA
-# ==================================================
+# --------------------------------------------------
+# MAIN DATA PREPARATION
+# --------------------------------------------------
 
 def main():
 
     print("\n" + "=" * 55)
-    print("ECO346 ASSIGNMENT 2 — DATA PREPARATION")
+    print("ECO346 ASSIGNMENT 2 - DATA PREPARATION")
     print("=" * 55)
 
     # Load datasets
-    print("\n[1] Loading datasets...")
+    print("\nDownloading original datasets...")
 
     wdi, countries, mpd = load_data()
 
-    print("SUCCESS: All three datasets loaded.")
+    print("Datasets downloaded successfully.")
 
-    # Dataset dimensions
-    print("\n[2] Dataset Summary")
+    # Validate WDI columns
+    required_columns = ["iso3", "country", "year"] + INDICATORS
 
-    print(f"WDI       : {wdi.shape[0]:,} rows, {wdi.shape[1]} columns")
-    print(f"Countries : {countries.shape[0]:,} rows, {countries.shape[1]} columns")
-    print(f"MPD       : {mpd.shape[0]:,} rows, {mpd.shape[1]} columns")
-
-    # Verify indicators
-    missing_indicators = [
-        col for col in INDICATORS
-        if col not in wdi.columns
+    missing_columns = [
+        column for column in required_columns
+        if column not in wdi.columns
     ]
 
-    if missing_indicators:
-        raise ValueError(f"Missing WDI indicators: {missing_indicators}")
+    if missing_columns:
+        raise ValueError(
+            f"Missing WDI columns: {missing_columns}"
+        )
 
-    # Verify assigned countries
-    available = set(wdi["iso3"].dropna().unique())
+    # Validate assigned countries
+    available_countries = set(wdi["iso3"].dropna().unique())
 
     missing_countries = [
         code for code in ASSIGNED_COUNTRIES
-        if code not in available
+        if code not in available_countries
     ]
 
     if missing_countries:
-        raise ValueError(f"Missing assigned countries: {missing_countries}")
+        raise ValueError(
+            f"Assigned countries not found: {missing_countries}"
+        )
 
-    # Prepare WDI
-    print("\n[3] Preparing WDI Dataset for Q1 and Q2...")
+    # Prepare WDI cross-section
+    print("\nPreparing WDI cross-section...")
 
     wdi_prepared = prepare_wdi(wdi)
 
-    print(f"Countries retained: {len(wdi_prepared)}")
-    print(f"Expected countries: 137")
-
+    # Validate expected number of countries
     if len(wdi_prepared) != 137:
-        raise ValueError("Expected 137 countries. Check WDI preparation.")
+        raise ValueError(
+            f"Expected 137 countries, found {len(wdi_prepared)}"
+        )
 
-    # Verify MPD historical coverage
-    mpd_historical = mpd[
-        mpd["year"].between(1950, 2022)
-    ]
+    # Prepare output folder
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
-    print("\n[4] Historical MPD Data")
+    # Save prepared datasets
+    wdi_prepared.to_csv(
+        OUTPUT_DIR / "wdi_prepared.csv",
+        index=False
+    )
 
-    print(f"Year range       : {mpd_historical['year'].min()}–{mpd_historical['year'].max()}")
-    print(f"Unique countries : {mpd_historical['countrycode'].nunique()}")
+    mpd.to_csv(
+        OUTPUT_DIR / "mpd.csv",
+        index=False
+    )
 
-    # Final status
+    countries.to_csv(
+        OUTPUT_DIR / "countries.csv",
+        index=False
+    )
+
+    # Final report
     print("\n" + "=" * 55)
     print("DATA PREPARATION SUCCESSFUL")
     print("=" * 55)
 
-    print(f"Registration : {REGISTRATION}")
-    print(f"Section      : {SECTION}")
-    print(f"Focus Country: Malaysia ({FOCUS_COUNTRY})")
+    print(f"WDI original observations : {len(wdi):,}")
+    print(f"Countries retained        : {len(wdi_prepared)}")
+    print(f"Expected countries        : 137")
 
-    print("\nDatasets ready:")
-    print("- wdi_prepared (Q1 and Q2)")
-    print("- mpd (Q3 and Q4)")
-    print("- countries (country information)")
+    print(f"\nMPD observations          : {len(mpd):,}")
+    print(
+        f"MPD year range            : "
+        f"{mpd['year'].min()}–{mpd['year'].max()}"
+    )
 
-    print("=" * 55)
+    print(
+        f"MPD unique countries      : "
+        f"{mpd['countrycode'].nunique()}"
+    )
 
-    return wdi_prepared, mpd, countries
+    print(f"\nRegistration              : {REGISTRATION}")
+    print(f"Section                   : {SECTION}")
+    print(f"Focus country             : Malaysia ({FOCUS_COUNTRY})")
+
+    print(f"\nPrepared files saved in:\n{OUTPUT_DIR}")
+
+    print("\nFiles created:")
+    print("1. wdi_prepared.csv")
+    print("2. mpd.csv")
+    print("3. countries.csv")
+
+    print("\n" + "=" * 55)
 
 
-# ==================================================
-# 4. RUN SCRIPT
-# ==================================================
-
+# Run only when this file is executed directly
 if __name__ == "__main__":
-    wdi_prepared, mpd, countries = main()
+    main()
