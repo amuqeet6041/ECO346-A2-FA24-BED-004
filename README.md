@@ -1,43 +1,37 @@
-# ECO346 — Assignment 2
+# ECO346 Assignment 2
 ## Data Visualization Techniques for Economists
 
-**Long-Run Economic Development, Country Comparisons, and Growth Convergence**
+**Long-Run Economic Development, Country Comparisons and Economic Growth**
 
----
-
-## 📋 Assignment Information
+## Assignment Information
 
 | Detail | Information |
 |---|---|
-| Course | ECO346 — Data Visualization Techniques for Economists |
+| Course | ECO346: Data Visualization Techniques for Economists |
 | Assignment | Assignment 2 |
 | Semester | Fall 2026 |
 | Registration Number | FA24-BED-004 |
 | Section | B |
 | Programming Language | Python |
 | Focus Country | Malaysia (MYS) |
-| Assignment Period | 1950–2022 |
+| Assignment Period | 1950 to 2022 |
 
----
+## Project Overview
 
-## 🌍 Project Overview
+This project examines economic development, living standards and long-run economic growth using international economic datasets.
 
-This project examines economic development, living standards, and long-run growth patterns using international economic datasets.
-
-The analysis combines data from the **World Development Indicators (WDI)** and the **Maddison Project Database (MPD)** to investigate differences in development across countries and changes in economic performance over time.
+The analysis combines data from the World Development Indicators (WDI) and the Maddison Project Database (MPD) to investigate differences in development across countries and changes in economic performance over time.
 
 The assignment is divided into four questions:
 
 1. **Composite Development Indices:** Constructing and comparing three development indices using alternative aggregation methods and indicator choices.
 2. **Correlation and Country Profiles:** Examining relationships between development indicators and comparing six selected countries.
 3. **Malaysia's Long-Run Economic Growth:** Analysing Malaysia's GDP per capita from 1950 to 2022 using different visualization and trend methods.
-4. **Long-Run Growth and Convergence:** Comparing economic growth paths, GDP doubling years, and income dispersion across countries.
+4. **Long-Run Growth and Convergence:** Comparing economic growth paths, GDP doubling years and income dispersion across countries.
 
-The analysis uses Python for data preparation, statistical calculations, and visualization.
+Python is used for data preparation, statistical calculations and visualization.
 
----
-
-# 📁 Project Structure
+## Project Structure
 
 ```text
 ECO346-A2-FA24-BED-004/
@@ -68,11 +62,9 @@ ECO346-A2-FA24-BED-004/
 └── README.md
 ```
 
-**Note:** The `data/processed/` directory contains locally generated datasets and is excluded from version control through `.gitignore`. The original datasets are downloaded directly from the course GitHub repository by the data preparation script.
+The `data/processed/` directory contains locally generated datasets and is excluded from version control through `.gitignore`. The original datasets are downloaded directly from the course GitHub repository by the data preparation script.
 
----
-
-# 📊 Data Sources
+## Data Sources
 
 The project uses the following datasets:
 
@@ -84,7 +76,7 @@ The project uses the following datasets:
 
 ### Country Selection
 
-The analysis focuses on six countries:
+The analysis focuses on six countries.
 
 | Country | ISO3 Code | Role |
 |---|---|---|
@@ -95,15 +87,13 @@ The analysis focuses on six countries:
 | Republic of Congo | COG | Assigned country |
 | Pakistan | PAK | Common benchmark |
 
----
-
-# ⚙️ Data Preparation and Methodology
+## Data Preparation and Methodology
 
 The project uses a separate data preparation script to avoid repeatedly downloading and processing the original datasets.
 
 ### Data Preparation
 
-The script `00_data_prep.py`:
+The script `00_data_prep.py` performs the following tasks:
 
 - Downloads the original datasets directly from the course GitHub repository.
 - Prepares the WDI dataset using the latest available observations between 2019 and 2024 for each indicator.
@@ -118,11 +108,9 @@ The MPD dataset is retained for the historical analysis in Questions 3 and 4.
 
 The remaining question scripts read the prepared CSV files directly. They do not import or execute the data preparation script.
 
-This ensures that data preparation is performed separately from the individual question analyses.
+This keeps data preparation separate from the individual question analyses and avoids unnecessary repeated processing.
 
----
-
-# QUESTION 1 — Composite Development Indices
+# Question 1: Composite Development Indices
 
 ## Objective
 
@@ -164,9 +152,9 @@ GDP per capita is first transformed using the natural logarithm. Under-five mort
 
 Three indices are constructed:
 
-- **I1 — Arithmetic Mean:** The arithmetic mean of the first five normalized indicators.
-- **I2 — Geometric Mean:** The geometric mean of the same five normalized indicators.
-- **I3 — Extended Arithmetic Mean:** The arithmetic mean of all six normalized indicators, including female labour force participation.
+- **I1: Arithmetic Mean.** The arithmetic mean of the first five normalized indicators.
+- **I2: Geometric Mean.** The geometric mean of the same five normalized indicators.
+- **I3: Extended Arithmetic Mean.** The arithmetic mean of all six normalized indicators, including female labour force participation.
 
 Countries are ranked in descending order, with Rank 1 representing the highest development score.
 
@@ -187,8 +175,8 @@ Countries are ranked in descending order, with Rank 1 representing the highest d
 
 | Comparison | Average Absolute Rank Change |
 |---|---:|
-| I1 → I2 | 2.51 |
-| I1 → I3 | 4.38 |
+| I1 to I2 | 2.51 |
+| I1 to I3 | 4.38 |
 
 ### Spearman Rank Correlations
 
@@ -198,7 +186,7 @@ Countries are ranked in descending order, with Rank 1 representing the highest d
 | I1 and I3 | 0.989 |
 | I2 and I3 | 0.982 |
 
-## Figure 1 — Country Ranking Comparison
+## Figure 1: Country Ranking Comparison
 
 ![Figure 1: Country Ranking Comparison](figures/figure1_q1_rankings.svg)
 
@@ -208,11 +196,9 @@ The figure compares the rankings of the six selected countries across the three 
 
 ## Interpretation
 
-Changing the indicators has a greater effect on country rankings than changing the aggregation method. The average absolute rank change is 4.38 when moving from I1 to I3, compared with 2.51 when moving from I1 to I2. This suggests that the choice of development indicators matters more than the choice between arithmetic and geometric aggregation. The high Spearman correlations (0.993 between I1 and I2 and 0.989 between I1 and I3) show that the overall rankings remain highly consistent. Malaysia ranks 63rd under I1, 71st under I2, and 63rd under I3. One limitation is that fixed goalposts and equal indicator weights may not fully capture differences in national development priorities.
+Changing the indicators has a greater effect on country rankings than changing the aggregation method. The average absolute rank change is 4.38 when moving from I1 to I3, compared with 2.51 when moving from I1 to I2. This suggests that the choice of development indicators matters more than the choice between arithmetic and geometric aggregation. The high Spearman correlations of 0.993 between I1 and I2 and 0.989 between I1 and I3 show that the overall rankings remain highly consistent. Malaysia ranks 63rd under I1, 71st under I2 and 63rd under I3. One limitation is that fixed goalposts and equal indicator weights may not fully capture differences in national development priorities.
 
----
-
-# QUESTION 2 — Correlation and Country Profiles
+# Question 2: Correlation and Country Profiles
 
 ## Objective
 
@@ -237,7 +223,7 @@ GDP per capita is transformed using the natural logarithm before calculating the
 
 Spearman rank correlation is used to examine the strength and direction of relationships between indicators.
 
-## Figure 2a — Indicator Correlation Heatmap
+## Figure 2a: Indicator Correlation Heatmap
 
 ![Figure 2a: Indicator Correlation Heatmap](figures/figure2a_q2_correlation.svg)
 
@@ -264,7 +250,7 @@ Other notable relationships include:
 | Life expectancy and Under-five mortality | -0.879 |
 | Fertility and Under-five mortality | 0.827 |
 
-## Figure 2b — Country Development Profiles
+## Figure 2b: Country Development Profiles
 
 ![Figure 2b: Country Development Profiles](figures/figure2b_q2_country_profiles.svg)
 
@@ -287,9 +273,7 @@ The parallel coordinates chart compares the six selected countries across the si
 
 Female labour force participation and urban population have the weakest relationship, with a Spearman correlation of 0.001. This suggests that higher urbanization does not necessarily correspond to higher female labour force participation across countries. GDP per capita is strongly positively associated with internet usage (0.862) and life expectancy (0.861), while life expectancy has a strong negative relationship with under-five mortality (-0.879). Among the selected countries, Malta performs strongly across most indicators, while Malaysia has particularly high internet usage. Malawi and Pakistan show relatively low tertiary enrolment. The heatmap is appropriate for identifying relationships across many indicators, while parallel coordinates allow the six countries' development profiles to be compared simultaneously. These are cross-country associations and should not be interpreted as causal relationships.
 
----
-
-# QUESTION 3 — Malaysia's Long-Run Economic Growth
+# Question 3: Malaysia's Long-Run Economic Growth
 
 ## Objective
 
@@ -323,7 +307,7 @@ g = \frac{100}{72}
 \left[\ln(Y_{2022})-\ln(Y_{1950})\right]
 \]
 
-## Figure 3 — Malaysia's GDP per Capita (1950–2022)
+## Figure 3: Malaysia's GDP per Capita (1950 to 2022)
 
 ![Figure 3: Malaysia's Long-Run GDP per Capita](figures/figure3_q3_malaysia_gdp.svg)
 
@@ -334,9 +318,9 @@ The figure contains four panels:
 1. **Linear GDP per Capita:** Shows the absolute increase in GDP per capita over time.
 2. **Log GDP per Capita:** Shows proportional changes and makes long-run growth patterns easier to compare.
 3. **Indexed GDP per Capita:** Expresses GDP per capita relative to the 1950 base year, set equal to 100.
-4. **Moving Average and HP Trend:** Compares the logarithmic GDP series with a centered five-year moving average and a Hodrick–Prescott trend using λ = 100.
+4. **Moving Average and HP Trend:** Compares the logarithmic GDP series with a centered five-year moving average and a Hodrick-Prescott trend using λ = 100.
 
-## Trend Comparison: 2018–2022
+## Trend Comparison: 2018 to 2022
 
 | Year | Log GDP per Capita | Centered 5-Year Moving Average | HP Trend |
 |---|---:|---:|---:|
@@ -346,19 +330,17 @@ The figure contains four panels:
 | 2021 | 10.1172 | N/A | 10.1668 |
 | 2022 | 10.1897 | N/A | 10.1891 |
 
-The centered moving average has missing values at the final two years because a centered five-year window requires two future observations.
+The centered moving average has missing values for the final two years because a centered five-year window requires two future observations.
 
 ## Interpretation
 
-Malaysia's GDP per capita increased from 2,485.00 in 1950 to 26,628.71 in 2022, representing annualized log growth of 3.29%. The linear chart emphasizes the absolute increase in income, while the logarithmic chart makes proportional growth easier to observe over the long period. The indexed chart uses 1950 as the base year (100), showing how GDP per capita changed relative to its initial level. In 2018–2022, the centered moving average smooths short-term fluctuations but cannot provide values for the final two years because future observations are unavailable. The HP trend, using λ = 100, provides a smooth estimate through 2022. The two methods therefore offer different ways of examining the underlying growth pattern.
+Malaysia's GDP per capita increased from 2,485.00 in 1950 to 26,628.71 in 2022, representing annualized log growth of 3.29%. The linear chart emphasizes the absolute increase in income, while the logarithmic chart makes proportional growth easier to observe over the long period. The indexed chart uses 1950 as the base year (100), showing how GDP per capita changed relative to its initial level. In 2018 to 2022, the centered moving average smooths short-term fluctuations but cannot provide values for the final two years because future observations are unavailable. The HP trend, using λ = 100, provides a smooth estimate through 2022. The two methods therefore offer different ways of examining the underlying growth pattern.
 
----
-
-# QUESTION 4 — Long-Run Growth and Convergence
+# Question 4: Long-Run Growth and Convergence
 
 ## Objective
 
-The fourth question examines long-run GDP per capita paths, doubling years, and income dispersion across countries from 1950 to 2022.
+The fourth question examines long-run GDP per capita paths, doubling years and income dispersion across countries from 1950 to 2022.
 
 The analysis uses a balanced panel of countries with complete GDP per capita observations for all 73 years.
 
@@ -381,7 +363,7 @@ Only countries with observations in every year from 1950 to 2022 are retained.
 | Observations per Country | 73 |
 | Total Country-Year Observations | 10,293 |
 
-## Figure 4a — Long-Run GDP per Capita Paths
+## Figure 4a: Long-Run GDP per Capita Paths
 
 ![Figure 4a: Long-Run GDP per Capita Paths](figures/figure4a_q4_long_run_paths.svg)
 
@@ -391,7 +373,7 @@ The figure displays the logarithm of GDP per capita for all 141 countries. The s
 
 This visualization allows comparisons of long-run income levels and growth trajectories.
 
-## Figure 4b — GDP Doubling Event Study
+## Figure 4b: GDP Doubling Event Study
 
 ![Figure 4b: GDP Doubling Event Study](figures/figure4b_q4_doubling_event.svg)
 
@@ -416,7 +398,7 @@ The figure compares economic growth patterns during the ten years before and up 
 
 Malaysia's GDP per capita first doubled its 1950 level in **1978**.
 
-## Figure 4c — Dispersion in Log GDP per Capita
+## Figure 4c: Dispersion in Log GDP per Capita
 
 ![Figure 4c: GDP per Capita Dispersion](figures/figure4c_q4_gdp_dispersion.svg)
 
@@ -447,47 +429,43 @@ A higher standard deviation indicates greater dispersion in income levels within
 
 The six selected countries experienced increasing income dispersion between 1950 and 2022. Their standard deviation of log GDP per capita rose from 0.4989 to 1.1369, while the corresponding figure for all 141 countries increased from 0.9343 to 1.2659. The increase was larger among the six selected countries, suggesting that their economic growth paths became more divergent over time. The doubling-year analysis also reveals substantial differences in growth timing: Malta doubled its 1950 GDP per capita in 1968, while Malawi did so in 2009. Malaysia reached this milestone in 1978. However, the six-country group is a small and specifically selected sample, so its pattern should not be treated as representative of all countries. Differences in historical conditions and economic shocks may also explain the observed paths.
 
----
-
-# 📌 Summary of Key Findings
+# Summary of Key Findings
 
 | Question | Main Finding |
 |---|---|
 | Q1 | Changing indicators affected rankings more than changing the aggregation method. |
 | Q2 | Female labour force participation and urban population were the least correlated indicators (ρ = 0.001). |
 | Q3 | Malaysia recorded annualized log GDP per capita growth of 3.29% between 1950 and 2022. |
-| Q4 | Malaysia doubled its 1950 GDP per capita in 1978; income dispersion increased in both country groups. |
+| Q4 | Malaysia doubled its 1950 GDP per capita in 1978, while income dispersion increased in both country groups. |
 
 ## Key Numerical Answers
 
 | Required Result | Answer |
 |---|---:|
-| Q1 — Malaysia Rank under I1 | 63 |
-| Q1 — Malaysia Rank under I2 | 71 |
-| Q1 — Malaysia Rank under I3 | 63 |
-| Q2 — Least Correlated Pair | Female Labour Participation & Urban Population |
-| Q2 — Spearman Correlation | 0.001 |
-| Q3 — Base Year | 1950 |
-| Q3 — Annualized Log Growth | 3.29% |
-| Q4 — Malaysia Doubling Year | 1978 |
-| Q4 — Six-Country SD in 1950 | 0.4989 |
-| Q4 — Six-Country SD in 2022 | 1.1369 |
+| Q1: Malaysia Rank under I1 | 63 |
+| Q1: Malaysia Rank under I2 | 71 |
+| Q1: Malaysia Rank under I3 | 63 |
+| Q2: Least Correlated Pair | Female Labour Participation and Urban Population |
+| Q2: Spearman Correlation | 0.001 |
+| Q3: Base Year | 1950 |
+| Q3: Annualized Log Growth | 3.29% |
+| Q4: Malaysia Doubling Year | 1978 |
+| Q4: Six-Country SD in 1950 | 0.4989 |
+| Q4: Six-Country SD in 2022 | 1.1369 |
 
----
-
-# 🛠️ How to Run the Project
+# How to Run the Project
 
 ## Requirements
 
 Python 3.13 or a compatible Python version is recommended.
 
-Required libraries:
+Install the required libraries:
 
 ```bash
 pip install pandas numpy matplotlib seaborn scipy statsmodels
 ```
 
-## Step 1 — Prepare the Data
+## Step 1: Prepare the Data
 
 Run the data preparation script once:
 
@@ -497,25 +475,25 @@ python code/00_data_prep.py
 
 This downloads and prepares the original datasets and saves the processed CSV files inside `data/processed/`.
 
-## Step 2 — Run Question 1
+## Step 2: Run Question 1
 
 ```bash
 python code/01_q1_indices.py
 ```
 
-## Step 3 — Run Question 2
+## Step 3: Run Question 2
 
 ```bash
 python code/02_q2_analysis.py
 ```
 
-## Step 4 — Run Question 3
+## Step 4: Run Question 3
 
 ```bash
 python code/03_q3_analysis.py
 ```
 
-## Step 5 — Run Question 4
+## Step 5: Run Question 4
 
 ```bash
 python code/04_q4_analysis.py
@@ -523,21 +501,19 @@ python code/04_q4_analysis.py
 
 The question scripts use the locally prepared datasets. They do not rerun the data preparation process.
 
----
-
-# 📚 Conclusion
+# Conclusion
 
 This assignment provides a comparative examination of economic development and long-run growth using international economic data.
 
-The composite indices demonstrate that development rankings are influenced by the indicators included in the index as well as the aggregation method. The correlation analysis highlights relationships between economic prosperity, health, education, and other development measures, while also identifying indicators with very weak associations.
+The composite indices demonstrate that development rankings are influenced by the indicators included in the index as well as the aggregation method. The correlation analysis highlights relationships between economic prosperity, health, education and other development measures, while also identifying indicators with very weak associations.
 
 The historical analysis of Malaysia demonstrates substantial long-run growth in GDP per capita. Finally, the cross-country analysis shows that countries experienced different growth trajectories and that income dispersion increased between 1950 and 2022.
 
-Overall, the findings demonstrate the importance of selecting appropriate indicators, statistical methods, and visualizations when studying economic development.
+Overall, the findings demonstrate the importance of selecting appropriate indicators, statistical methods and visualizations when studying economic development.
 
 ---
 
-**Course:** ECO346 — Data Visualization Techniques for Economists  
+**Course:** ECO346: Data Visualization Techniques for Economists  
 **Registration Number:** FA24-BED-004  
 **Section:** B  
 **Assignment:** 2
